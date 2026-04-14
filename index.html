@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="description" content="Space Dodge — A 16-bit retro arcade game. Dodge meteorites, collect power-ups, and climb the leaderboard!">
+  <title>Space Dodge — 16-bit Arcade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="game-container">
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- Mobile Touch Controls -->
+    <div id="touch-controls">
+      <!-- D-Pad (left side) -->
+      <div id="dpad">
+        <button id="btn-up" class="dpad-btn" aria-label="Move Up">▲</button>
+        <div class="dpad-row">
+          <button id="btn-left" class="dpad-btn" aria-label="Move Left">◄</button>
+          <button id="btn-right" class="dpad-btn" aria-label="Move Right">►</button>
+        </div>
+        <button id="btn-down" class="dpad-btn" aria-label="Move Down">▼</button>
+      </div>
+
+      <!-- Turbo Button (right side) -->
+      <button id="btn-turbo" class="action-btn" aria-label="Activate Turbo">TURBO</button>
+    </div>
+
+    <!-- Pause Button (always visible on mobile) -->
+    <button id="btn-pause" class="hud-btn" aria-label="Pause">❚❚</button>
+
+    <!-- Mute Button -->
+    <button id="btn-mute" class="hud-btn" aria-label="Toggle Sound">🔊</button>
+  </div>
+
+  <!-- Scripts loaded sequentially -->
+  <script src="js/game.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/background.js"></script>
+  <script src="js/item.js"></script>
+  <script src="js/obstacle.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/score.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

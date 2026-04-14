@@ -1,0 +1,293 @@
+/* ===================================================
+   SPACE DODGE — Master Stylesheet
+   16-bit Retro Arcade  •  Responsive  •  Mobile-first
+   =================================================== */
+
+/* --- Custom Properties (Design Tokens) --- */
+:root {
+  --color-bg-space:      #0a0a1a;
+  --color-bg-overlay:    rgba(10, 10, 26, 0.85);
+  --color-star-bright:   #ffffff;
+  --color-star-dim:      #8888cc;
+  --color-ship:          #00ffcc;
+  --color-ship-engine:   #ff6600;
+  --color-turbo-flame:   #ffaa00;
+  --color-energy-high:   #00ff44;
+  --color-energy-mid:    #ffcc00;
+  --color-energy-low:    #ff2244;
+  --color-ui-text:       #e0e0ff;
+  --color-ui-text-dim:   #8080aa;
+  --color-ui-border:     #4444aa;
+  --color-ui-highlight:  #00ffcc;
+  --color-item-battery:  #44ff88;
+  --color-item-turbo:    #4488ff;
+  --color-item-shield:   #00ffff;
+  --color-item-mult:     #ffcc00;
+  --color-obstacle:      #886644;
+  --color-danger:        #ff2244;
+  --color-success:       #44ff88;
+  --color-btn-primary:   #00ffcc;
+  --color-btn-hover:     #33ffdd;
+  --color-btn-disabled:  #444466;
+
+  --font-pixel: 'Press Start 2P', monospace;
+  --shadow-glow: 0 0 12px rgba(0, 255, 204, 0.4);
+  --shadow-glow-danger: 0 0 12px rgba(255, 34, 68, 0.5);
+}
+
+/* --- Reset & Base --- */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--color-bg-space);
+  font-family: var(--font-pixel);
+  color: var(--color-ui-text);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: none;
+  user-select: none;
+}
+
+/* --- Game Container --- */
+#game-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+#gameCanvas {
+  display: block;
+  background: var(--color-bg-space);
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* --- Touch Controls --- */
+#touch-controls {
+  display: none; /* shown via JS on mobile */
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 160px;
+  pointer-events: none;
+  z-index: 10;
+}
+
+#touch-controls > * {
+  pointer-events: auto;
+}
+
+/* D-Pad */
+#dpad {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.dpad-row {
+  display: flex;
+  gap: 4px;
+}
+
+.dpad-btn {
+  width: 52px;
+  height: 52px;
+  font-size: 18px;
+  font-family: var(--font-pixel);
+  color: var(--color-ui-text);
+  background: rgba(68, 68, 170, 0.35);
+  border: 2px solid rgba(68, 68, 170, 0.6);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.1s;
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+
+.dpad-btn:active,
+.dpad-btn.pressed {
+  background: rgba(0, 255, 204, 0.3);
+  border-color: var(--color-btn-primary);
+  box-shadow: var(--shadow-glow);
+}
+
+/* Turbo Button */
+.action-btn {
+  position: absolute;
+  bottom: 30px;
+  right: 20px;
+  width: 80px;
+  height: 80px;
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  color: #fff;
+  background: rgba(0, 255, 204, 0.25);
+  border: 3px solid var(--color-btn-primary);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.15s;
+  box-shadow: var(--shadow-glow);
+  text-shadow: 0 0 6px var(--color-btn-primary);
+}
+
+.action-btn:active,
+.action-btn.pressed {
+  background: rgba(0, 255, 204, 0.5);
+  transform: scale(0.92);
+}
+
+.action-btn.disabled {
+  background: rgba(68, 68, 102, 0.3);
+  border-color: var(--color-btn-disabled);
+  color: var(--color-btn-disabled);
+  box-shadow: none;
+  text-shadow: none;
+  pointer-events: none;
+}
+
+/* HUD Buttons (Pause, Mute) */
+.hud-btn {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  font-size: 16px;
+  background: rgba(68, 68, 170, 0.3);
+  border: 2px solid rgba(68, 68, 170, 0.5);
+  border-radius: 8px;
+  color: var(--color-ui-text);
+  cursor: pointer;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+
+#btn-pause {
+  top: 12px;
+  right: 12px;
+}
+
+#btn-mute {
+  top: 12px;
+  right: 64px;
+}
+
+.hud-btn:hover, .hud-btn:active {
+  background: rgba(0, 255, 204, 0.2);
+  border-color: var(--color-btn-primary);
+}
+
+/* --- Animations --- */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes blink-danger {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translate(0, 0); }
+  10% { transform: translate(-3px, 2px); }
+  20% { transform: translate(3px, -2px); }
+  30% { transform: translate(-2px, 3px); }
+  40% { transform: translate(2px, -3px); }
+  50% { transform: translate(-3px, 1px); }
+  60% { transform: translate(3px, -1px); }
+  70% { transform: translate(-1px, 3px); }
+  80% { transform: translate(1px, -2px); }
+  90% { transform: translate(-2px, 1px); }
+}
+
+.screen-shake {
+  animation: shake 0.3s ease-out;
+}
+
+/* --- Responsive Breakpoints --- */
+
+/* Mobile portrait (default — touch controls visible) */
+@media (max-width: 480px) {
+  #touch-controls {
+    display: block;
+  }
+
+  .hud-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 14px;
+  }
+}
+
+/* Mobile landscape / Tablet */
+@media (min-width: 481px) and (max-width: 768px) {
+  #touch-controls {
+    display: block;
+  }
+
+  #dpad {
+    bottom: 24px;
+    left: 24px;
+  }
+
+  .action-btn {
+    bottom: 34px;
+    right: 24px;
+  }
+}
+
+/* Desktop — hide touch controls */
+@media (min-width: 769px) {
+  #touch-controls {
+    display: none !important;
+  }
+
+  #btn-pause,
+  #btn-mute {
+    display: none;
+    /* These will be rendered on-canvas via UI.js on desktop */
+  }
+}
+
+/* --- Utility --- */
+.hidden {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  border: 0;
+}
